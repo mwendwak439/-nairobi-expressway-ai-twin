@@ -1,0 +1,826 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational Nairobi Expressway AI Twin simulation">
+  <title>Nairobi Expressway | AI Twin</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://unpkg.com/aframe-orbit-controls@1.3.2/dist/aframe-orbit-controls.min.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div>
+    <p class="eyebrow">COM 316 · ARTIFICIAL INTELLIGENCE</p>
+    <h1>Nairobi Expressway <span>AI Twin</span></h1>
+    <p class="subtitle">Interactive highway traffic and structural-risk simulation</p>
+  </div>
+
+  <div class="status-wrap">
+    <span class="live-dot"></span>
+    <span>INTERACTIVE SIMULATION</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- 3D HIGHWAY -->
+  <section class="scene-panel panel">
+
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">DIGITAL ENVIRONMENT</p>
+        <h2>3D Highway View</h2>
+      </div>
+      <span class="tag">SIMULATED DATA</span>
+    </div>
+
+    <div class="scene-frame scene-frame-large">
+
+      <a-scene
+        embedded
+        vr-mode-ui="enabled: false"
+        renderer="antialias: true; colorManagement: true"
+        background="color: #b9d3e6"
+        shadow="type: pcfsoft">
+
+        <a-sky color="#b9d3e6"></a-sky>
+
+        <!-- LIGHTING -->
+        <a-light type="ambient" intensity="0.85"></a-light>
+
+        <a-light
+          type="directional"
+          position="-8 16 10"
+          intensity="1.2"
+          cast-shadow="true">
+        </a-light>
+
+        <a-light
+          type="point"
+          position="0 12 15"
+          intensity="0.4"
+          color="#fff1cf">
+        </a-light>
+
+        <!-- GROUND -->
+        <a-plane
+          position="0 -0.15 0"
+          rotation="-90 0 0"
+          width="80"
+          height="85"
+          color="#66865b">
+        </a-plane>
+
+        <a-plane
+          position="-22 0.02 0"
+          rotation="-90 0 0"
+          width="25"
+          height="85"
+          color="#78966b">
+        </a-plane>
+
+        <a-plane
+          position="22 0.02 0"
+          rotation="-90 0 0"
+          width="25"
+          height="85"
+          color="#78966b">
+        </a-plane>
+
+        <!-- ELEVATED EXPRESSWAY DECK -->
+        <a-box
+          position="0 4.15 0"
+          width="18"
+          height="0.55"
+          depth="48"
+          color="#333d49">
+        </a-box>
+
+        <!-- ROAD UNDERSIDE -->
+        <a-box
+          position="0 3.84 0"
+          width="18.3"
+          height="0.12"
+          depth="48"
+          color="#202a35">
+        </a-box>
+
+        <!-- ROAD EDGE BARRIERS -->
+        <a-box
+          position="-9.15 4.35 0"
+          width="0.35"
+          height="0.65"
+          depth="48"
+          color="#d0d5db">
+        </a-box>
+
+        <a-box
+          position="9.15 4.35 0"
+          width="0.35"
+          height="0.65"
+          depth="48"
+          color="#d0d5db">
+        </a-box>
+
+        <!-- ELEVATED ROAD SUPPORT PILLARS -->
+        <a-entity id="piers">
+
+          <!-- Support group A -->
+          <a-cylinder id="pierA" class="pier"
+            position="-6.3 1.9 -16"
+            radius="0.95"
+            height="3.8"
+            color="#64748b">
+          </a-cylinder>
+
+          <a-cylinder id="pierB" class="pier"
+            position="6.3 1.9 -16"
+            radius="0.95"
+            height="3.8"
+            color="#64748b">
+          </a-cylinder>
+
+          <a-box position="-6.3 0.15 -16"
+            width="2.4" height="0.3" depth="2.4"
+            color="#596575">
+          </a-box>
+
+          <a-box position="6.3 0.15 -16"
+            width="2.4" height="0.3" depth="2.4"
+            color="#596575">
+          </a-box>
+
+          <a-box position="0 3.62 -16"
+            width="15" height="0.35" depth="1.5"
+            color="#596575">
+          </a-box>
+
+          <!-- Support group B -->
+          <a-cylinder id="pierC" class="pier"
+            position="-6.3 1.9 0"
+            radius="0.95"
+            height="3.8"
+            color="#64748b">
+          </a-cylinder>
+
+          <a-cylinder id="pierD" class="pier"
+            position="6.3 1.9 0"
+            radius="0.95"
+            height="3.8"
+            color="#64748b">
+          </a-cylinder>
+
+          <a-box position="-6.3 0.15 0"
+            width="2.4" height="0.3" depth="2.4"
+            color="#596575">
+          </a-box>
+
+          <a-box position="6.3 0.15 0"
+            width="2.4" height="0.3" depth="2.4"
+            color="#596575">
+          </a-box>
+
+          <a-box position="0 3.62 0"
+            width="15" height="0.35" depth="1.5"
+            color="#596575">
+          </a-box>
+
+          <!-- Support group C -->
+          <a-cylinder id="pierE" class="pier"
+            position="-6.3 1.9 16"
+            radius="0.95"
+            height="3.8"
+            color="#64748b">
+          </a-cylinder>
+
+          <a-cylinder id="pierF" class="pier"
+            position="6.3 1.9 16"
+            radius="0.95"
+            height="3.8"
+            color="#64748b">
+          </a-cylinder>
+
+          <a-box position="-6.3 0.15 16"
+            width="2.4" height="0.3" depth="2.4"
+            color="#596575">
+          </a-box>
+
+          <a-box position="6.3 0.15 16"
+            width="2.4" height="0.3" depth="2.4"
+            color="#596575">
+          </a-box>
+
+          <a-box position="0 3.62 16"
+            width="15" height="0.35" depth="1.5"
+            color="#596575">
+          </a-box>
+
+        </a-entity>
+
+        <!-- ROAD LANE MARKINGS -->
+        <a-entity id="roadMarkings">
+
+          <a-box
+            position="-4.1 4.45 0"
+            width="0.12"
+            height="0.025"
+            depth="45"
+            color="#e8e4ce">
+          </a-box>
+
+          <a-box
+            position="0 4.45 0"
+            width="0.12"
+            height="0.025"
+            depth="45"
+            color="#e8e4ce">
+          </a-box>
+
+          <a-box
+            position="4.1 4.45 0"
+            width="0.12"
+            height="0.025"
+            depth="45"
+            color="#e8e4ce">
+          </a-box>
+
+          <a-box
+            position="0 4.46 23.5"
+            width="17.5"
+            height="0.04"
+            depth="0.25"
+            color="#f1d27a">
+          </a-box>
+
+        </a-entity>
+
+        <!-- TOLL PLAZA -->
+        <a-entity id="tollPlaza">
+
+          <a-box
+            position="0 8.05 17.2"
+            width="19.5"
+            height="0.45"
+            depth="5.6"
+            color="#d9e0e7">
+          </a-box>
+
+          <a-box
+            position="-9.15 6.2 17.2"
+            width="0.4"
+            height="3.6"
+            depth="0.5"
+            color="#aeb8c4">
+          </a-box>
+
+          <a-box
+            position="9.15 6.2 17.2"
+            width="0.4"
+            height="3.6"
+            depth="0.5"
+            color="#aeb8c4">
+          </a-box>
+
+          <!-- MAIN TOLL SIGN -->
+          <a-box
+            position="0 7.1 20.05"
+            width="18.8"
+            height="0.45"
+            depth="0.35"
+            color="#18364d">
+          </a-box>
+
+          <a-text
+            value="NAIROBI EXPRESSWAY | TOLL PLAZA"
+            align="center"
+            color="#ffffff"
+            width="15"
+            position="0 7.12 20.25">
+          </a-text>
+
+          <!-- TOLL BOOTHS -->
+          <a-box
+            position="-8.2 5.15 17.2"
+            width="1.1"
+            height="1.35"
+            depth="1.4"
+            color="#d8e0e8">
+          </a-box>
+
+          <a-box
+            position="-4.1 5.15 17.2"
+            width="1.1"
+            height="1.35"
+            depth="1.4"
+            color="#d8e0e8">
+          </a-box>
+
+          <a-box
+            position="4.1 5.15 17.2"
+            width="1.1"
+            height="1.35"
+            depth="1.4"
+            color="#d8e0e8">
+          </a-box>
+
+          <a-box
+            position="8.2 5.15 17.2"
+            width="1.1"
+            height="1.35"
+            depth="1.4"
+            color="#d8e0e8">
+          </a-box>
+
+          <!-- TOLL LABELS -->
+          <a-text value="TOLL" align="center"
+            color="#17334a" width="3"
+            position="-8.2 5.2 17.95">
+          </a-text>
+
+          <a-text value="TOLL" align="center"
+            color="#17334a" width="3"
+            position="-4.1 5.2 17.95">
+          </a-text>
+
+          <a-text value="TOLL" align="center"
+            color="#17334a" width="3"
+            position="4.1 5.2 17.95">
+          </a-text>
+
+          <a-text value="TOLL" align="center"
+            color="#17334a" width="3"
+            position="8.2 5.2 17.95">
+          </a-text>
+
+          <!-- LANE SIGNAL LIGHTS -->
+          <a-box id="laneLight1"
+            position="-6.2 6.0 19.5"
+            width="0.65" height="0.55" depth="0.16"
+            color="#38c987">
+          </a-box>
+
+          <a-box id="laneLight2"
+            position="-2.05 6.0 19.5"
+            width="0.65" height="0.55" depth="0.16"
+            color="#38c987">
+          </a-box>
+
+          <a-box id="laneLight3"
+            position="2.05 6.0 19.5"
+            width="0.65" height="0.55" depth="0.16"
+            color="#38c987">
+          </a-box>
+
+          <a-box id="laneLight4"
+            position="6.2 6.0 19.5"
+            width="0.65" height="0.55" depth="0.16"
+            color="#38c987">
+          </a-box>
+
+          <!-- TOLL BARRIERS -->
+          <a-box id="barrier1"
+            position="-6.2 4.95 14.8"
+            width="3.5" height="0.13" depth="0.13"
+            color="#e8e8e8">
+          </a-box>
+
+          <a-box id="barrier2"
+            position="-2.05 4.95 14.8"
+            width="3.5" height="0.13" depth="0.13"
+            color="#e8e8e8">
+          </a-box>
+
+          <a-box id="barrier3"
+            position="2.05 4.95 14.8"
+            width="3.5" height="0.13" depth="0.13"
+            color="#e8e8e8">
+          </a-box>
+
+          <a-box id="barrier4"
+            position="6.2 4.95 14.8"
+            width="3.5" height="0.13" depth="0.13"
+            color="#e8e8e8">
+          </a-box>
+
+        </a-entity>
+
+        <!-- SPEED LIMIT SIGN: LEFT -->
+        <a-entity id="speedSignLeft" position="-10.8 7.2 2">
+
+          <a-cylinder
+            position="0 -1.9 0"
+            radius="0.16"
+            height="3.8"
+            color="#667786">
+          </a-cylinder>
+
+          <a-box
+            position="0 0 0"
+            width="3.2"
+            height="2.5"
+            depth="0.3"
+            color="#10283a">
+          </a-box>
+
+          <a-text
+            value="SPEED LIMIT"
+            align="center"
+            color="#bdeee3"
+            width="5"
+            position="0 0.65 0.18">
+          </a-text>
+
+          <a-text
+            id="signTextLeft"
+            value="80"
+            align="center"
+            color="#ffe36e"
+            width="10"
+            position="0 -0.05 0.18">
+          </a-text>
+
+          <a-text
+            value="km/h"
+            align="center"
+            color="#ffffff"
+            width="3.5"
+            position="0 -0.85 0.18">
+          </a-text>
+
+        </a-entity>
+
+        <!-- VEHICLES CREATED AND ANIMATED BY JAVASCRIPT -->
+        <a-entity id="vehicles"></a-entity>
+
+        <!-- SPEED LIMIT SIGN: RIGHT -->
+        <a-entity id="speedSignRight" position="10.8 7.2 2">
+
+          <a-cylinder
+            position="0 -1.9 0"
+            radius="0.16"
+            height="3.8"
+            color="#667786">
+          </a-cylinder>
+
+          <a-box
+            position="0 0 0"
+            width="3.2"
+            height="2.5"
+            depth="0.3"
+            color="#10283a">
+          </a-box>
+
+          <a-text
+            value="SPEED LIMIT"
+            align="center"
+            color="#bdeee3"
+            width="5"
+            position="0 0.65 0.18">
+          </a-text>
+
+          <a-text
+            id="signTextRight"
+            value="80"
+            align="center"
+            color="#ffe36e"
+            width="10"
+            position="0 -0.05 0.18">
+          </a-text>
+
+          <a-text
+            value="km/h"
+            align="center"
+            color="#ffffff"
+            width="3.5"
+            position="0 -0.85 0.18">
+          </a-text>
+
+        </a-entity>
+
+        <!-- 360 DEGREE ORBIT CAMERA -->
+        <a-entity
+          camera
+          look-controls="enabled: false"
+          orbit-controls="
+            target: 0 3 0;
+            initialPosition: 0 9 42;
+            minDistance: 18;
+            maxDistance: 85;
+            minPolarAngle: 25;
+            maxPolarAngle: 110;
+            enableRotate: true;
+            enableZoom: true;
+            enablePan: true;
+            enableDamping: true;
+            dampingFactor: 0.08;
+            rotateSpeed: 0.7;
+            zoomSpeed: 0.8;
+            panSpeed: 0.6;
+          ">
+        </a-entity>
+
+      </a-scene>
+
+    </div>
+
+    <p class="hint">
+      Elevated four-lane highway with visible support pillars,
+      entrance toll plaza, moving traffic and electronic speed signs.
+      Use your mouse to look around.
+    </p>
+
+  </section>
+
+  <!-- SIMULATION CONTROLS -->
+  <aside class="controls-panel panel">
+
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">SCENARIO CONTROLS</p>
+        <h2>Highway Conditions</h2>
+      </div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="density">Traffic density</label>
+        <output id="densityOut">35%</output>
+      </div>
+      <input id="density" type="range" min="0" max="100" value="35">
+      <div class="range-labels"><span>Low</span><span>High</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="axle">Truck axle load</label>
+        <output id="axleOut">18 tonnes</output>
+      </div>
+      <input id="axle" type="range" min="5" max="60" value="18">
+      <div class="range-labels"><span>5 t</span><span>60 t</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="vibration">Structural vibration</label>
+        <output id="vibrationOut">22%</output>
+      </div>
+      <input id="vibration" type="range" min="0" max="100" value="22">
+      <div class="range-labels"><span>Low</span><span>High</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="wind">Wind speed</label>
+        <output id="windOut">15 m/s</output>
+      </div>
+      <input id="wind" type="range" min="0" max="120" value="15">
+      <div class="range-labels"><span>Calm</span><span>Strong</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="temperature">Temperature</label>
+        <output id="temperatureOut">28 °C</output>
+      </div>
+      <input id="temperature" type="range" min="0" max="55" value="28">
+      <div class="range-labels"><span>0 °C</span><span>55 °C</span></div>
+    </div>
+
+    <div class="button-grid">
+      <button id="convoyBtn" class="button secondary">
+        Spawn heavy convoy
+      </button>
+
+      <button id="anomalyBtn" class="button danger">
+        Inject pier anomaly
+      </button>
+
+      <button id="resetBtn" class="button ghost">
+        Reset simulation
+      </button>
+    </div>
+
+    <div class="scenario-buttons">
+      <p class="eyebrow">QUICK DEMONSTRATIONS</p>
+
+      <button class="scenario" data-scenario="traffic">
+        Heavy traffic
+      </button>
+
+      <button class="scenario" data-scenario="wind">
+        Strong crosswind
+      </button>
+
+      <button class="scenario" data-scenario="structure">
+        Structural risk
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- AI METRICS -->
+  <section class="metrics-grid">
+
+    <article class="metric panel">
+      <p class="eyebrow">ML ESTIMATE</p>
+      <p class="metric-value" id="congestionValue">35%</p>
+      <p class="metric-label">Estimated congestion</p>
+    </article>
+
+    <article class="metric panel">
+      <p class="eyebrow">ML ESTIMATE</p>
+      <p class="metric-value" id="stressValue">LOW</p>
+      <p class="metric-label">Structural stress class</p>
+    </article>
+
+    <article class="metric panel">
+      <p class="eyebrow">AI RECOMMENDATION</p>
+      <p class="metric-value" id="speedValue">80</p>
+      <p class="metric-label">Recommended speed · km/h</p>
+    </article>
+
+    <article class="metric panel">
+      <p class="eyebrow">SYSTEM BELIEF</p>
+      <p class="metric-value" id="safetyValue">SAFE</p>
+      <p class="metric-label">Current segment status</p>
+    </article>
+
+  </section>
+
+  <!-- TOLL STATUS -->
+  <section class="panel toll-status-panel">
+
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">TOLL PLAZA CONTROL</p>
+        <h2>Lane and barrier status</h2>
+      </div>
+
+      <span id="plazaStatusBadge" class="badge safe">
+        ALL LANES OPEN
+      </span>
+    </div>
+
+    <div class="lane-status-grid">
+
+      <div class="lane-status open" id="laneStatus1">
+        <strong>Lane 1</strong>
+        <span>OPEN</span>
+        <small>Barrier raised</small>
+      </div>
+
+      <div class="lane-status open" id="laneStatus2">
+        <strong>Lane 2</strong>
+        <span>OPEN</span>
+        <small>Barrier raised</small>
+      </div>
+
+      <div class="lane-status open" id="laneStatus3">
+        <strong>Lane 3</strong>
+        <span>OPEN</span>
+        <small>Barrier raised</small>
+      </div>
+
+      <div class="lane-status open" id="laneStatus4">
+        <strong>Lane 4</strong>
+        <span>OPEN</span>
+        <small>Barrier raised</small>
+      </div>
+
+    </div>
+
+    <p class="hint">
+      The simulated AI closes selected toll lanes when structural
+      risk becomes critical. This is not a real toll-control connection.
+    </p>
+
+  </section>
+
+  <!-- AI ASSESSMENT -->
+  <section class="panel output-panel">
+
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">DECISION SUPPORT</p>
+        <h2>AI Assessment</h2>
+      </div>
+
+      <span id="riskBadge" class="badge safe">NORMAL</span>
+    </div>
+
+    <div class="assessment-grid">
+
+      <div>
+        <p class="small-label">Traffic assessment</p>
+        <p id="trafficAssessment" class="assessment-text">
+          Traffic conditions are within the normal simulated range.
+        </p>
+      </div>
+
+      <div>
+        <p class="small-label">Structural assessment</p>
+        <p id="structureAssessment" class="assessment-text">
+          No simulated structural anomaly detected.
+        </p>
+      </div>
+
+      <div>
+        <p class="small-label">Recommended action</p>
+        <p id="actionAssessment" class="assessment-text">
+          Maintain normal simulated operations.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPLAINABLE AI -->
+  <section class="panel xai-panel">
+
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">EXPLAINABLE AI</p>
+        <h2>Why did the system decide this?</h2>
+      </div>
+    </div>
+
+    <p class="xai-intro">
+      This trace shows the evidence and rules used for the latest assessment.
+    </p>
+
+    <div id="explanation" class="trace" aria-live="polite">
+      <p>Adjust a control to run an assessment.</p>
+    </div>
+
+  </section>
+
+  <!-- AI COMPONENTS -->
+  <section class="panel details-panel">
+
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">AI COMPONENTS</p>
+        <h2>What is happening internally?</h2>
+      </div>
+    </div>
+
+    <div class="component-list">
+
+      <div>
+        <strong>Machine Learning</strong>
+        <span>
+          Polynomial regression estimates congestion; k-NN estimates
+          a structural stress class using synthetic examples.
+        </span>
+      </div>
+
+      <div>
+        <strong>Expert system</strong>
+        <span>
+          IF-THEN rules evaluate traffic, wind, axle load and structural conditions.
+        </span>
+      </div>
+
+      <div>
+        <strong>Fuzzy logic</strong>
+        <span>
+          Membership values represent gradual low, medium and high conditions.
+        </span>
+      </div>
+
+      <div>
+        <strong>Formal logic</strong>
+        <span>
+          Predicate-style checks validate selected safety constraints.
+        </span>
+      </div>
+
+      <div>
+        <strong>Belief revision</strong>
+        <span>
+          The segment's SAFE/UNSAFE belief can change when new evidence appears.
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Educational prototype · Synthetic data ·
+  Not connected to live Nairobi Expressway infrastructure
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+
+</body>
+</html>
